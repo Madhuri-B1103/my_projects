@@ -664,3 +664,102 @@ const stringDetails = Object.entries(employee10)
     .map(([key,value]) => `${key} : ${value}`);
 
 console.log(stringDetails);
+
+//Asynchronous Javascript
+setTimeout(() => {
+    console.log("Hello")
+}, 2000);
+console.log("Madhu");
+
+//Day 7 - Promises
+
+function getEmployee() {
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+            const employee = {
+                name: "Ravi",
+                role: "Developer",
+                salary: 70000
+            };
+
+            resolve(employee);
+        }, 2000);
+
+    });
+}
+
+// getEmployee()
+//     .then(employee => {
+//         console.log(employee.name);
+//         console.log(employee.role);
+//         console.log(employee.salary);
+//     })
+//     .catch(error => {
+//         console.log(error);
+//     });
+
+
+async function getName() {
+    return "Ravi";
+}
+
+// const result2 = getName();
+// console.log(result2);
+
+async function showName() {
+    const result = await getName();
+    // console.log(result);
+    return result;
+}
+
+const result3 = showName();
+console.log(result3);
+
+//Async and await Challenge Day 7
+/*
+ Make showDevelopers():
+1. await getEmployees()
+2. Keep only employees whose role is "Developer"
+3. Get only their names
+4. console.log() the result
+*/
+
+function getEmployees() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve([
+        { name: "Ravi", role: "Developer", salary: 70000 },
+        { name: "Anita", role: "Designer", salary: 60000 },
+        { name: "Kiran", role: "Developer", salary: 80000 }
+      ]);
+    }, 2000);
+  });
+}
+
+async function showDevelopers() {
+    const devEmployees = await getEmployees();
+    const result = devEmployees.filter(emp => emp.role === "Developer")
+                                        .map(emp => emp.name);
+    console.log(result);
+}
+
+showDevelopers();
+
+async function test() {
+    const result = await Promise.resolve("Hello");
+    console.log("THIS",result);
+}
+
+test();
+
+async function getData() {
+    try {
+        const result = await Promise.reject("Something went wrong");
+        console.log(result);
+    } catch (error) {
+        console.log("This is getting executed",error);
+    }
+}
+
+getData();
